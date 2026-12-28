@@ -96,7 +96,7 @@ def test_gmail_search_and_send(ask, universe):
     ask("POST", f"{base}/messages/{hits[0]['id']}/modify", {"removeLabelIds": ["UNREAD"]})
     assert ask("GET", base + "/messages?q=from:ana%20is:unread")[1] == {"resultSizeEstimate": 0}
     raw = base64.urlsafe_b64encode(
-        "To: Ana <ana@example.com>\nSubject: Re\n\nHola, señora".encode()).decode()
+        "To: Ana <ana@example.com>\nSubject: Re\n\nSorry, Zoë".encode()).decode()
     ask("POST", base + "/messages/send", {"raw": raw, "threadId": mail["threadId"]})
     assert len(ask("GET", f"{base}/threads/{mail['threadId']}")[1]["messages"]) == 2
     assert universe.world.effects("mail")[0].target == "ana@example.com"
