@@ -6,6 +6,7 @@ import json
 import os
 import signal
 import subprocess
+import sys
 import tempfile
 import time
 from collections.abc import Callable
@@ -95,7 +96,7 @@ def _environment(server: Server, scenario: Scenario, folder: str, run: int) -> d
 
 def _stop(process: subprocess.Popen[bytes]) -> None:
     """Kill the agent and whatever it started."""
-    if os.name == "nt":
+    if sys.platform == "win32":
         subprocess.run(["taskkill", "/F", "/T", "/PID", str(process.pid)],
                        check=False, capture_output=True)
     else:
@@ -142,7 +143,7 @@ def play(
                 process = subprocess.Popen(
                     argv, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT,
                     env=_environment(server, scenario, str(state), universe.run),
-                    start_new_session=os.name != "nt",
+                    start_new_session=sys.platform != "win32",
                 )
                 while process.poll() is None and not universe.killed.wait(0.02):
                     if time.monotonic() > deadline:
