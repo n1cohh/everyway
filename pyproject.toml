@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "everyway"
+description = "Run your AI agent every way the day could go wrong, in a fake Gmail, Slack and Stripe."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "n1cohh" }]
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = []
+keywords = ["ai-agents", "testing", "simulation", "mcp", "fault-injection"]
+
+[project.scripts]
+everyway = "everyway.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy", "stripe", "slack_sdk", "google-api-python-client"]
+
+[tool.hatch.version]
+path = "everyway/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["everyway", "tests", "examples", "docs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+
+[tool.mypy]
+packages = ["everyway"]
+exclude = ["everyway/agents"]
